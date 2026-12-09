@@ -1,5 +1,7 @@
 // 마크다운 → HTML 파서.
 // 원문 HTML은 지원하지 않고 모두 이스케이프한다 (XSS 방지).
+// 예외: 한 줄 전체가 @[embed](경로.html "제목") 이면 이 저장소 안의 .html 파일을
+// 샌드박스 iframe으로 끼워 넣는다 (스크립트 실행 불가, 외부 주소 불가).
 
 const ESCAPE_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -15,7 +17,17 @@ const RE = {
   list: /^( *)([-*+]|\d{1,9}[.)])[ \t]+(.*)$/,
   tableSep: /^ *\|? *:?-+:? *(?:\| *:?-+:? *)*\|? *$/,
   task: /^\[([ xX])\][ \t]+(.*)$/,
+  embed: /^ {0,3}@\[embed\]\(\s*([^\s()"]+)(?:\s+"([^"]*)")?\s*\)\s*$/,
 };
+
+// 저장소 안의 상대 경로 .html만 허용한다 (스킴·절대경로·상위 폴더 이동 불가).
+const EMBED_PATH = /^[A-Za-z0-9_-][A-Za-z0-9._\/-]*\.html$/;
+
+function safeEmbedPath(path) {
+  if (!EMBED_PATH.test(path)) return null;
+  if (path.split('/').some((part) => part === '' || part === '.' || part === '..')) return null;
+  return path;
+}
 
 // 링크·이미지의 (url "title") 부분.
 // <url> 형식이거나, 한 단계 괄호를 포함할 수 있는 url (예: wiki/A_(B))
@@ -101,6 +113,18 @@ function parseBlocks(lines, ctx) {
       continue;
     }
 
+    if ((m = line.match(RE.embed)) && safeEmbedPath(m[1])) {
+      const src = escapeHtml(m[1]);
+      const title = escapeHtml(m[2] || '삽입된 페이지');
+      out.push(
+        `<figure class="embed"><iframe class="embed-frame" src="${src}" title="${title}" loading="lazy" ` +
+          'sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>' +
+          `<figcaption><a href="${src}" target="_blank" rel="noopener noreferrer">새 창에서 보기 ↗</a></figcaption></figure>`,
+      );
+      i++;
+      continue;
+    }
+
     if (RE.hr.test(line)) {
       out.push('<hr>');
       i++;
@@ -175,6 +199,7 @@ function startsBlock(line) {
   return (
     RE.fence.test(line) ||
     RE.heading.test(line) ||
+    RE.embed.test(line) ||
     RE.hr.test(line) ||
     RE.blockquote.test(line) ||
     RE.list.test(line)

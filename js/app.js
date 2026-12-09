@@ -1,6 +1,7 @@
 import { createRouter } from './router.js';
 import { initTheme } from './theme.js';
 import { initCopyButtons } from './copy-code.js';
+import { initEmbeds } from './embed.js';
 import { renderSidebar, setActivePost } from './sidebar.js';
 import {
   SITE_TITLE,
@@ -105,6 +106,7 @@ document.addEventListener('click', (event) => {
 
 initTheme(document.getElementById('theme-toggle'));
 initCopyButtons();
+initEmbeds();
 
 createRouter(
   [
