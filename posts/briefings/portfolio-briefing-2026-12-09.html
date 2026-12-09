@@ -583,6 +583,9 @@ body{
   margin-left: 6px;
 }
 
+/* 종목명 칸의 KR 태그가 .name-cell .kr 글꼴 규칙을 받지 않도록 */
+.name-cell .tag{ font-size: 10px; font-weight: 600; white-space: nowrap; }
+
 /* Footer */
 footer{
   margin-top: 44px;
@@ -604,18 +607,18 @@ footer a{ color: var(--ink-soft); }
     <h1>2026년 12월 9일 포트폴리오 브리핑</h1>
     <div class="meta">
       <span><b>2026년 12월 9일 (수)</b></span>
-      <span>오후 1시(KST) 갱신 기준, 국내 정규장은 아직 장중입니다. 미국 S&amp;P500·나스닥종합 및 보유 종목(구글·마이크로소프트·테슬라·메타·엔비디아·QLD)과 코스피·코스닥·KODEX 200 모두 가장 최근 완료된 거래일인 2026년 12월 8일(화) 정규장 마감 수치가 최신입니다.</span>
+      <span>오후 1시(KST) 갱신 기준, 국내 정규장은 아직 장중입니다. 미국 S&amp;P500·나스닥종합 및 미국 보유 종목과 코스피·코스닥·국내 보유 종목(KODEX 200·삼성전자·SK하이닉스) 모두 가장 최근 완료된 거래일인 2026년 12월 8일(화) 정규장 마감 수치가 최신입니다.</span>
     </div>
   </div>
 
   <div class="summary">
     <div class="stat">
       <div class="label">보유 종목</div>
-      <div class="value">7개</div>
+      <div class="value">13개</div>
     </div>
     <div class="stat">
-      <div class="label">상승 / 하락 (7종목)</div>
-      <div class="value"><span class="up">▲4</span> · <span class="down">▼3</span></div>
+      <div class="label">상승 / 하락 (13종목)</div>
+      <div class="value"><span class="up">▲9</span> · <span class="down">▼4</span></div>
     </div>
     <div class="stat">
       <div class="label">오늘의 테마</div>
@@ -708,12 +711,12 @@ footer a{ color: var(--ink-soft); }
         <div class="rank-row"><div class="rank-num">10</div><div class="rank-name"><span class="kr">스페이스X</span></div></div>
       </div>
     </div>
-    <div class="board-note">한국예탁결제원 세이브로(증권정보포털) 집계를 인용한 머니투데이 '서학픽'(2026.12.07 보도, 매매일 기준 11/25~12/2·결제일 기준 11/30~12/4)으로 갱신했습니다. 기사 본문에는 1~3위 외에는 순위 번호 없이 금액만 제시돼 있어 금액 순으로 정렬했습니다. 보유 종목 중에서는 엔비디아(매수 1위)·메타(매수 5위)·QLD(매수 9위)가 순매수 상위에, 테슬라(매도 1위)·마이크로소프트(매도 3위)가 순매도 상위에 올랐습니다. 구글은 상위 10위권 밖입니다. 엔비디아 급락 국면에서 저가 매수가 몰린 반면, 반도체 3배 레버리지(SOXL)는 팔고 반도체 하락에 베팅하는 SOXS를 사들인 점이 눈에 띕니다.</div>
+    <div class="board-note">한국예탁결제원 세이브로(증권정보포털) 집계를 인용한 머니투데이 '서학픽'(2026.12.07 보도, 매매일 기준 11/25~12/2·결제일 기준 11/30~12/4)으로 갱신했습니다. 기사 본문에는 1~3위 외에는 순위 번호 없이 금액만 제시돼 있어 금액 순으로 정렬했습니다. 보유 종목 중에서는 엔비디아(매수 1위)·메타(매수 5위)·아마존(매수 7위)·QLD(매수 9위)가 순매수 상위에, 테슬라(매도 1위)·SOXL(매도 2위)·마이크로소프트(매도 3위)가 순매도 상위에 올랐습니다. 구글은 상위 10위권 밖입니다. 엔비디아 급락 국면에서 저가 매수가 몰린 반면, 반도체 3배 레버리지(SOXL)는 팔고 반도체 하락에 베팅하는 SOXS를 사들인 점이 눈에 띕니다.</div>
   </div>
 
   <div class="section-head">
     <h2>오늘의 종가</h2>
-    <div class="sub">보유 7종목 · 12/8(화) 마감 기준</div>
+    <div class="sub">보유 13종목 · 12/8(화) 마감 기준</div>
   </div>
 
   <div class="board">
@@ -755,10 +758,34 @@ footer a{ color: var(--ink-soft); }
       <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:6.3%;"></span></div><span class="bb-label">-1.7σ</span></div>
     </div>
     <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">아마존</span><span class="code">AMZN · 12/8(화) 기준 · 종가 추정</span></div></div>
+      <div class="price-cell">≈$259.0</div>
+      <div class="change-cell"><span class="chip up">+1.6%</span></div>
+      <div class="bb-cell"><span class="bb-nodata">데이터 없음</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">팔란티어</span><span class="code">PLTR · 12/8(화) 기준</span></div></div>
+      <div class="price-cell">$184.42</div>
+      <div class="change-cell"><span class="chip up">+3.86%</span></div>
+      <div class="bb-cell"><span class="bb-nodata">데이터 없음</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">QQQ (Invesco QQQ Trust)</span><span class="code">QQQ · 12/8(화) 기준</span></div></div>
+      <div class="price-cell"><span class="bb-nodata">데이터 없음</span></div>
+      <div class="change-cell"><span class="chip up">+0.86%</span></div>
+      <div class="bb-cell"><span class="bb-nodata">데이터 없음</span></div>
+    </div>
+    <div class="row">
       <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">QLD (ProShares Ultra QQQ)</span><span class="code">QLD · 12/8(화) 기준</span></div></div>
       <div class="price-cell">$71.29</div>
       <div class="change-cell"><span class="chip up">+1.73%</span></div>
       <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:36.1%;"></span></div><span class="bb-label">-0.6σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">SOXL (반도체 불 3배)</span><span class="code">SOXL · 12/8(화) 기준</span></div></div>
+      <div class="price-cell">$32.65</div>
+      <div class="change-cell"><span class="chip down">-2.13%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:21.3%;"></span></div><span class="bb-label">-1.2σ</span></div>
     </div>
     <div class="row">
       <div class="name-cell"><span class="tag kr">KR</span><div class="names"><span class="kr">KODEX 200</span><span class="code">069500 · 12/8(화) 기준</span></div></div>
@@ -766,8 +793,20 @@ footer a{ color: var(--ink-soft); }
       <div class="change-cell"><span class="chip up">+1.82%</span></div>
       <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:69.3%;"></span></div><span class="bb-label">+0.8σ</span></div>
     </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag kr">KR</span><div class="names"><span class="kr">삼성전자</span><span class="code">005930 · 12/8(화) 기준</span></div></div>
+      <div class="price-cell">187,000원</div>
+      <div class="change-cell"><span class="chip up">+0.81%</span></div>
+      <div class="bb-cell"><span class="bb-nodata">데이터 없음</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag kr">KR</span><div class="names"><span class="kr">SK하이닉스</span><span class="code">000660 · 12/8(화) 기준</span></div></div>
+      <div class="price-cell">1,270,000원</div>
+      <div class="change-cell"><span class="chip up">+2.92%</span></div>
+      <div class="bb-cell"><span class="bb-nodata">데이터 없음</span></div>
+    </div>
 
-    <div class="board-note"><b>산출 방식:</b> 오늘(12/9, 수) 국내 정규장이 아직 마감 전이라 보유 7종목의 종가는 가장 최근 거래일인 2026-12-08(화) 마감가입니다. 미국 6종목은 StockAnalysis.com의 20일 종가 이력(2026-11-11~12-08)을, KODEX 200은 Investing.com의 20일 종가 이력(2026-11-11~12-08)을 그대로 사용했습니다. 20일 볼린저밴드는 각 종목의 20거래일 모집단 표준편차(ddof=0)로 산출했습니다(%B=(종가-하단)/(상단-하단)×100, σ=(종가-중심선)/표준편차). 밴드를 벗어난 종목은 없으며, 엔비디아(-1.7σ)가 하단에, 메타(+1.6σ)가 상단에 가장 근접해 있습니다.</div>
+    <div class="board-note"><b>산출 방식:</b> 오늘(12/9, 수) 국내 정규장이 아직 마감 전이라 보유 13종목의 종가는 가장 최근 거래일인 2026-12-08(화) 마감가입니다. 기존 7종목(구글·마이크로소프트·테슬라·메타·엔비디아·QLD·KODEX 200)은 StockAnalysis.com·Investing.com의 20일 종가 이력(2026-11-11~12-08)으로, SOXL은 StockAnalysis.com의 20일 종가 이력(2026-11-10~12-08, 11/26 추수감사절 휴장)으로 20일 볼린저밴드를 산출했습니다(모집단 표준편차 ddof=0, %B=(종가-하단)/(상단-하단)×100, σ=(종가-중심선)/표준편차). 오늘 새로 추가한 종목 중 팔란티어(Benzinga Pro 인용 보도), 삼성전자·SK하이닉스(머니투데이 12/8 마감 기사)는 종가를 확인했습니다. 아마존은 12/7 종가 $254.91에 12/8 등락률(+1.6%, 보도 기준)을 적용한 추정치이고, QQQ는 등락률(+0.86%)만 확인돼 종가는 '데이터 없음'입니다. 이 다섯 종목은 오늘 조회 환경에서 최근 20거래일 종가 이력을 받지 못해 볼린저밴드를 '데이터 없음'으로 표시했습니다(다음 브리핑에서 다시 산출 시도). 밴드를 벗어난 종목은 없으며, 엔비디아(-1.7σ)가 하단에, 메타(+1.6σ)가 상단에 가장 근접해 있습니다.</div>
   </div>
 
   <div class="section-head">
