@@ -665,16 +665,16 @@ footer a{ color: var(--ink-soft); }
   <div class="board" style="margin-bottom: 36px;">
     <div class="fg-wrap">
       <div class="fg-score">
-        <div class="num" style="color: var(--ink-soft);">—</div>
-        <div class="status" style="color: var(--ink-soft);">데이터 없음</div>
+        <div class="num" style="color: var(--loss);">24.3</div>
+        <div class="status" style="color: var(--loss);">Extreme Fear</div>
       </div>
       <div class="fg-body">
-        <div class="fg-track"></div>
+        <div class="fg-track"><span class="fg-dot" style="left:24.3%;"></span></div>
         <div class="fg-scale"><span>0 · Extreme Fear</span><span>50 · Neutral</span><span>100 · Extreme Greed</span></div>
-        <div class="fg-trend"><span class="chip" style="color:var(--ink-soft); background:var(--panel-2);">데이터 없음</span><span>12/10(목) 마감 기준 점수를 확보하지 못했습니다</span></div>
+        <div class="fg-trend"><span class="chip down">Fear 쪽으로 이동</span><span>전일 종가(28.8)보다 낮아져 'Extreme Fear' 구간에 들어섰고, 1주 전(41.9)·1개월 전(37.4)과 비교해도 공포 쪽으로 이동했습니다</span></div>
       </div>
     </div>
-    <div class="board-note">이번 실행에서는 CNN 공식 데이터 API(production.dataviz.cnn.io) 조회가 접근 승인 대기 시간 초과로 실패했고, 대체 검색(Benzinga 등)에서도 12/10(목) 마감 이후 수치를 찾지 못해 오늘 점수와 추세는 "데이터 없음"으로 표시합니다. 직전 브리핑에서 확인한 마지막 값은 12/9(수) 마감 기준 28.8(Fear)이었으며(전일 30.7, 1주 전 43.2, 1개월 전 31.5), 그 뒤 12/10 미국 3대 지수가 3% 안팎 급락했다는 점만 참고로 덧붙입니다.</div>
+    <div class="board-note">CNN 공식 데이터 API(production.dataviz.cnn.io, 2026-12-10 21:05 UTC = 뉴욕 정규장 마감 직후 기준)를 조회한 결과, 최신 점수는 24.3(Extreme Fear)입니다. 전일 종가(28.8, Fear)보다 4.5포인트 낮아져 단기적으로 Fear 쪽으로 이동하며 'Extreme Fear' 구간(25 미만)에 들어섰습니다. 1주 전(41.9)과 비교하면 공포가 크게 깊어졌고, 1개월 전(37.4)보다도 낮은 수준입니다. 끈적한 11월 CPI(3.7%), 연준의 추가 인상 시사, 엔스케일 자금난에 따른 AI 투자 우려로 미국 3대 지수가 3% 안팎 급락한 것이 투자심리를 끌어내렸습니다.</div>
   </div>
 
   <div class="section-head">
