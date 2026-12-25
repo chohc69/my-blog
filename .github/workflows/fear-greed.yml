@@ -1,0 +1,85 @@
+name: Fear & Greed 저장
+
+# 매일 06:40 KST(= 21:40 UTC)에 CNN Fear & Greed 공식 API 값을 data/fear-greed.json 에 저장합니다.
+# 아침 7시 포트폴리오 브리핑 작업이 이 파일을 읽습니다.
+on:
+  schedule:
+    - cron: '40 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fear-greed
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: CNN Fear & Greed 조회
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, time, urllib.request
+          from datetime import datetime, timezone
+
+          URL = 'https://production.dataviz.cnn.io/index/fearandgreed/graphdata'
+          HEADERS = {
+              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+              'Accept': 'application/json, text/plain, */*',
+              'Referer': 'https://www.cnn.com/markets/fear-and-greed',
+              'Origin': 'https://www.cnn.com',
+          }
+
+          last_err = None
+          for attempt in range(4):
+              try:
+                  req = urllib.request.Request(URL, headers=HEADERS)
+                  data = json.load(urllib.request.urlopen(req, timeout=30))
+                  break
+              except Exception as e:
+                  last_err = e
+                  time.sleep(20 * (attempt + 1))
+          else:
+              raise SystemExit(f'CNN API 조회 실패: {last_err}')
+
+          fg = data['fear_and_greed']
+          def r(v):
+              return None if v is None else round(float(v), 1)
+
+          out = {
+              'score': r(fg.get('score')),
+              'rating': fg.get('rating'),
+              'timestamp': fg.get('timestamp'),
+              'previous_close': r(fg.get('previous_close')),
+              'previous_1_week': r(fg.get('previous_1_week')),
+              'previous_1_month': r(fg.get('previous_1_month')),
+              'previous_1_year': r(fg.get('previous_1_year')),
+              'source': URL,
+              'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+          }
+          os.makedirs('data', exist_ok=True)
+          with open('data/fear-greed.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+              f.write('\n')
+          print(json.dumps(out, ensure_ascii=False, indent=2))
+          PYEOF
+
+      - name: 저장소에 커밋
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898828+github-actions[bot]@users.noreply.github.com'
+          git add data/fear-greed.json
+          if git diff --cached --quiet; then
+            echo '변경 없음'
+            exit 0
+          fi
+          git commit -m "Fear & Greed 갱신 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
