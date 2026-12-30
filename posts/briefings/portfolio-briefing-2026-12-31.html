@@ -1,0 +1,892 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>2026년 12월 31일 포트폴리오 브리핑</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --paper: #F1EFE8;
+  --panel: #FAF9F4;
+  --panel-2: #ECE9E0;
+  --ink: #1B1C18;
+  --ink-soft: #5B5B52;
+  --line: #DAD5C7;
+  --accent: #A0701C;
+  --accent-ink: #6E4C10;
+  --accent-soft: #E9D8B2;
+  --gain: #1E7A4C;
+  --gain-soft: #DCEEE3;
+  --loss: #B4432E;
+  --loss-soft: #F5E1DC;
+  --tag-us: #34506B;
+  --tag-us-soft: #DFE7ED;
+  --tag-kr: #2F5233;
+  --tag-kr-soft: #DEE8DD;
+  --shadow: 0 1px 2px rgba(27,28,24,0.06), 0 8px 24px -16px rgba(27,28,24,0.25);
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper: #15161A;
+    --panel: #1D1F23;
+    --panel-2: #24262B;
+    --ink: #ECE9E0;
+    --ink-soft: #A6A399;
+    --line: #34363C;
+    --accent: #D9A94F;
+    --accent-ink: #F0C878;
+    --accent-soft: #3A2F19;
+    --gain: #55C08A;
+    --gain-soft: #16281F;
+    --loss: #E48871;
+    --loss-soft: #2C1D18;
+    --tag-us: #8FB2CE;
+    --tag-us-soft: #212B33;
+    --tag-kr: #92C09A;
+    --tag-kr-soft: #1C2A1F;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 12px 28px -18px rgba(0,0,0,0.6);
+  }
+}
+:root[data-theme="dark"]{
+  --paper: #15161A;
+  --panel: #1D1F23;
+  --panel-2: #24262B;
+  --ink: #ECE9E0;
+  --ink-soft: #A6A399;
+  --line: #34363C;
+  --accent: #D9A94F;
+  --accent-ink: #F0C878;
+  --accent-soft: #3A2F19;
+  --gain: #55C08A;
+  --gain-soft: #16281F;
+  --loss: #E48871;
+  --loss-soft: #2C1D18;
+  --tag-us: #8FB2CE;
+  --tag-us-soft: #212B33;
+  --tag-kr: #92C09A;
+  --tag-kr-soft: #1C2A1F;
+  --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 12px 28px -18px rgba(0,0,0,0.6);
+}
+
+*{ box-sizing: border-box; }
+body{
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Public Sans', -apple-system, 'Malgun Gothic', sans-serif;
+  line-height: 1.55;
+}
+.wrap{
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Masthead */
+.masthead{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 28px;
+}
+.masthead .eyebrow{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.masthead .eyebrow::before{
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+.masthead h1{
+  font-family: 'Newsreader', serif;
+  font-weight: 600;
+  font-size: clamp(30px, 5vw, 40px);
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+.masthead .meta{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.masthead .meta b{ color: var(--ink); font-weight: 600; }
+
+/* Summary strip */
+.summary{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+.summary .stat{
+  background: var(--panel);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.summary .stat .label{
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.summary .stat .value{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.summary .stat .value.up{ color: var(--gain); }
+.summary .stat .value.down{ color: var(--loss); }
+
+@media (max-width: 560px){
+  .summary{ grid-template-columns: 1fr 1fr; }
+  .summary .stat:last-child{ grid-column: 1 / -1; }
+}
+
+/* Section heading */
+.section-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 40px 0 14px;
+}
+.section-head h2{
+  font-family: 'Newsreader', serif;
+  font-weight: 600;
+  font-size: 22px;
+  margin: 0;
+}
+.section-head .sub{
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+}
+
+/* Price board */
+.board{
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* Index strip */
+.index-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+.index-grid .idx{
+  background: var(--panel);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.index-grid .idx-label{
+  font-size: 12px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.index-grid .idx-value{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.index-grid .chip{ align-self: flex-start; }
+@media (max-width: 560px){
+  .index-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Fear & Greed gauge */
+.fg-wrap{
+  padding: 18px 18px 14px;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.fg-score{
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 108px;
+}
+.fg-score .num{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 34px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.fg-score .status{
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.fg-body{ flex: 1; min-width: 0; }
+.fg-track{
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--loss) 0%, var(--loss) 25%, var(--accent-soft) 45%, var(--accent-soft) 55%, var(--gain) 75%, var(--gain) 100%);
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+.fg-dot{
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--panel);
+  box-shadow: 0 0 0 1px var(--line);
+  transform: translate(-50%, -50%);
+}
+.fg-scale{
+  display: flex;
+  justify-content: space-between;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.fg-trend{
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+}
+.fg-trend .chip{ font-size: 11.5px; padding: 3px 8px; }
+@media (max-width: 560px){
+  .fg-wrap{ flex-direction: column; align-items: stretch; gap: 12px; }
+  .fg-score{ width: auto; flex-direction: row; justify-content: space-between; }
+}
+
+/* 서학개미 순매수·순매도 랭킹 */
+.rank-cols{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+.rank-cols .rank-col{ background: var(--panel); }
+@media (max-width: 620px){
+  .rank-cols{ grid-template-columns: 1fr; }
+}
+.rank-col-head{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--panel-2);
+}
+.rank-col-head .chip{ font-size: 10.5px; padding: 2px 7px; }
+.rank-row{
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+}
+.rank-row .rank-num{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.rank-row .rank-name{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rank-row .rank-name .kr{
+  font-weight: 500;
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tag.sell{ color: var(--loss); background: var(--loss-soft); }
+
+.row{
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr 0.8fr 1.35fr;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+}
+.row:first-child{ border-top: none; }
+.row.head{
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--panel-2);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.name-cell{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.name-cell .names{
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.name-cell .kr{
+  font-weight: 600;
+  font-size: 14.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name-cell .code{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.tag{
+  flex: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.tag.us{ color: var(--tag-us); background: var(--tag-us-soft); }
+.tag.kr{ color: var(--tag-kr); background: var(--tag-kr-soft); }
+.price-cell{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.change-cell{
+  display: flex;
+  justify-content: flex-end;
+}
+.chip{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.chip.up{ color: var(--gain); background: var(--gain-soft); }
+.chip.down{ color: var(--loss); background: var(--loss-soft); }
+
+/* Bollinger position meter */
+.bb-cell{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bb-track{
+  position: relative;
+  flex: 1;
+  min-width: 46px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+.bb-mid{
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  background: var(--ink-soft);
+  opacity: 0.55;
+  transform: translateX(-50%);
+}
+.bb-dot{
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--panel);
+  box-shadow: 0 0 0 1px var(--line);
+  transform: translate(-50%, -50%);
+}
+.bb-label{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  width: 40px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bb-nodata{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.board-note{
+  padding: 10px 18px 12px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: var(--panel-2);
+  border-top: 1px solid var(--line);
+}
+
+/* News */
+.grid-2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 620px){
+  .grid-2{ grid-template-columns: 1fr; }
+  .row{ grid-template-columns: 1.3fr 0.85fr 1fr; grid-template-areas: "name price change" "bb bb bb"; padding: 12px 14px; row-gap: 6px; }
+  .row.head{ grid-template-areas: "name price change"; }
+  .row.head .bb-cell{ display: none; }
+  .name-cell{ grid-area: name; }
+  .price-cell{ grid-area: price; }
+  .change-cell{ grid-area: change; }
+  .bb-cell{ grid-area: bb; }
+}
+.tag.stock{ color: var(--accent-ink); background: var(--accent-soft); }
+.card.compact{ padding: 14px 16px; }
+.card.compact h3{ font-size: 14.5px; margin-bottom: 5px; }
+.card.compact p{ font-size: 12.5px; }
+.card.compact .source-line{ margin-bottom: 8px; }
+.card-top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.card.muted{
+  box-shadow: none;
+  border-style: dashed;
+  background: var(--panel-2);
+}
+.card.muted p{ color: var(--ink-soft); }
+.news-col-label{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.news-col-label::after{
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.card{
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 17px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card h3{
+  font-family: 'Newsreader', serif;
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0 0 6px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.card .source-line{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.card .source-line a{ color: var(--ink-soft); }
+.card p{
+  font-size: 13.5px;
+  color: var(--ink);
+  margin: 0;
+}
+.card .tickers{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 11px;
+}
+.mini{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--panel-2);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.translated-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-left: 6px;
+}
+
+/* 종목명 칸의 KR 태그가 .name-cell .kr 글꼴 규칙을 받지 않도록 */
+.name-cell .tag{ font-size: 10px; font-weight: 600; white-space: nowrap; }
+
+/* Footer */
+footer{
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+footer a{ color: var(--ink-soft); }
+</style>
+
+
+
+
+
+
+
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">Daily Portfolio Briefing</div>
+    <h1>2026년 12월 31일 포트폴리오 브리핑</h1>
+    <div class="meta">
+      <span><b>2026년 12월 31일 (목)</b></span>
+      <span>오전 7시(KST) 기준입니다. 미국 S&amp;P500·나스닥종합과 미국 보유 종목은 12월 30일(수) 뉴욕증시 마감 수치입니다. 코스피·코스닥과 국내 보유 종목(KODEX 200·삼성전자·SK하이닉스)은 12월 30일(수) 국내 정규장 마감 수치로, 올해 마지막 거래일(폐장일) 종가입니다. 오늘(12/31)은 국내 증시 휴장일입니다.</span>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="stat">
+      <div class="label">보유 종목</div>
+      <div class="value">13개</div>
+    </div>
+    <div class="stat">
+      <div class="label">상승 / 하락 (13종목)</div>
+      <div class="value"><span class="up">▲3</span> · <span class="down">▼10</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">오늘의 테마</div>
+      <div class="value" style="font-size:14px; font-weight:600; font-family:'Public Sans',sans-serif;">12월 FOMC 의사록에서 추가 금리 인상, 일부는 0.5%p '빅스텝'까지 거론되면서 뉴욕증시가 사흘째 내렸고 다우는 5만선 아래로 밀렸습니다. 엔비디아(-2.46%)·메타(-2.34%)가 약했고 SOXL은 4.78% 내렸습니다. 국내는 폐장일에 반도체 투톱이 2%대 하락해 코스피가 1.16% 내렸지만, 코스닥은 2.27% 올랐습니다.</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>지수현황</h2>
+    <div class="sub">전일 대비 · 12/30(수) 마감 기준</div>
+  </div>
+
+  <div class="board" style="margin-bottom: 36px;">
+    <div class="index-grid">
+      <div class="idx">
+        <div class="idx-label"><span class="tag us">US</span>S&amp;P 500</div>
+        <div class="idx-value">7,331.44</div>
+        <span class="chip down">-0.84%</span>
+      </div>
+      <div class="idx">
+        <div class="idx-label"><span class="tag us">US</span>나스닥종합</div>
+        <div class="idx-value">24,729.82</div>
+        <span class="chip down">-0.83%</span>
+      </div>
+      <div class="idx">
+        <div class="idx-label"><span class="tag kr">KR</span>코스피</div>
+        <div class="idx-value">5,177.80</div>
+        <span class="chip down">-1.16%</span>
+      </div>
+      <div class="idx">
+        <div class="idx-label"><span class="tag kr">KR</span>코스닥</div>
+        <div class="idx-value">779.11</div>
+        <span class="chip up">+2.27%</span>
+      </div>
+    </div>
+    <div class="board-note">모든 지수는 2026-12-30(수) 정규장 마감치입니다(미국: Yahoo Finance 일별 종가, 국내: 네이버 증권). <b>국내(12/30, 폐장일):</b> 코스피는 60.64포인트(-1.16%) 내린 5,177.80으로 올해를 마쳤습니다. 미국 장기 국채금리 상승과 메모리 반도체 가격 오름세 둔화 우려로 전날 밤 필라델피아 반도체지수가 1.94% 내린 영향이 컸고, 삼성전자(-2.76%)와 SK하이닉스(-2.85%)가 함께 내렸습니다. 개인이 약 1조 1,400억 원을 순매수했고, 외국인(약 2,500억 원)과 기관(약 9,200억 원)은 순매도했습니다. 코스닥은 17.31포인트(+2.27%) 오른 779.11로 마감했습니다(더나은미래 12/30). <b>뉴욕증시(12/30):</b> S&amp;P500은 61.96포인트(-0.84%) 내린 7,331.44, 나스닥종합은 206.51포인트(-0.83%) 내린 24,729.82, 다우는 493.43포인트(-0.98%) 내린 49,962.51로 사흘 연속 하락했습니다. 12월 FOMC 의사록에서 거의 모든 참석자가 추가 금리 인상이 적절하다고 봤고, 일부는 물가 둔화가 뚜렷하지 않으면 0.5%p 인상도 거론했습니다. 필라델피아 반도체지수는 1.49% 내렸고, VIX는 8.42% 올라 16.86이 됐습니다. 구글 제미나이 코드 탈취 여파로 크라우드스트라이크(+3.41%)·팔로알토(+3.00%) 같은 보안주는 올랐습니다(아시아경제·서울신문 12/31).</div>
+  </div>
+
+  <div class="section-head">
+    <h2>CNN Fear &amp; Greed 지수</h2>
+    <div class="sub">갱신 실패 · 12/29(화) 마감 기준 최근 확인값</div>
+  </div>
+
+  <div class="board" style="margin-bottom: 36px;">
+    <div class="fg-wrap">
+      <div class="fg-score">
+        <div class="num" style="color: var(--ink);">49.2</div>
+        <div class="status" style="color: var(--ink);">Neutral (12/29 마감 기준)</div>
+      </div>
+      <div class="fg-body">
+        <div class="fg-track"><span class="fg-dot" style="left:49.2%;"></span></div>
+        <div class="fg-scale"><span>0 · Extreme Fear</span><span>50 · Neutral</span><span>100 · Extreme Greed</span></div>
+        <div class="fg-trend"><span class="chip down">갱신 실패</span><span>전일 52.3 · 1주 전 48.9 · 1개월 전 29.5 (12/29 기준)</span></div>
+      </div>
+    </div>
+    <div class="board-note">오늘(KST) 실행에서는 12/30(수) 마감 CNN 데이터를 받지 못해, 12/29 마감 기준 최근 확인값을 표시합니다. 저장소의 GitHub Actions 저장본(data/fear-greed.json)은 마지막 저장이 2026-12-30 02:10 UTC, timestamp가 2026-12-29 23:59:46 UTC여서 12/29(화) 장 마감 뒤 값입니다. CNN API 직접 조회는 승인 대기 시간 초과로 실패했고, 12/30 장을 다룬 Benzinga Fear &amp; Greed 기사도 검색되지 않았습니다. 표시한 값은 CNN 공식 API(GitHub Actions 저장본, fetched_at 2026-12-30 02:10 UTC) 기준 49.2(Neutral)입니다. 전일 52.3보다 낮아 단기적으로는 Fear 쪽으로 움직였습니다. 1주 전(48.9)과는 비슷하고, 1개월 전(29.5)과 비교하면 Greed 쪽으로 크게 이동한 상태입니다. 12/30 뉴욕증시는 사흘째 내리고 VIX가 8% 넘게 올랐으므로, 실제 최신 값은 이보다 더 낮을 수 있습니다.</div>
+  </div>
+
+  <div class="section-head">
+    <h2>서학개미 순매수·순매도 상위 종목</h2>
+    <div class="sub">매매일 12/17~12/23 기준 (결제일 12/21~12/25)</div>
+  </div>
+
+  <div class="board" style="margin-bottom: 36px;">
+    <div class="rank-cols">
+      <div class="rank-col">
+        <div class="rank-col-head"><span class="chip up">▲ 매수</span>TOP 10</div>
+        <div class="rank-row"><div class="rank-num">1</div><div class="rank-name"><span class="kr">앤트로픽 (Anthropic)</span></div></div>
+        <div class="rank-row"><div class="rank-num">2</div><div class="rank-name"><span class="kr">세레브라스 시스템즈</span></div></div>
+        <div class="rank-row"><div class="rank-num">3</div><div class="rank-name"><span class="tag stock">TWST</span><span class="kr">트위스트 바이오사이언스</span></div></div>
+        <div class="rank-row"><div class="rank-num">4</div><div class="rank-name"><span class="tag stock">SOXS</span><span class="kr">디렉시온 데일리 반도체 베어 3배 ETF</span></div></div>
+        <div class="rank-row"><div class="rank-num">5</div><div class="rank-name"><span class="tag stock">VOO</span><span class="kr">뱅가드 S&amp;P500 ETF</span></div></div>
+        <div class="rank-row"><div class="rank-num">6</div><div class="rank-name"><span class="tag stock">QQQ</span><span class="kr">인베스코 QQQ 트러스트</span></div></div>
+        <div class="rank-row"><div class="rank-num">7</div><div class="rank-name"><span class="tag stock">QQQM</span><span class="kr">인베스코 나스닥100 ETF</span></div></div>
+        <div class="rank-row"><div class="rank-num">8</div><div class="rank-name"><span class="kr">실스크</span></div></div>
+        <div class="rank-row"><div class="rank-num">9</div><div class="rank-name"><span class="tag stock">SGOV</span><span class="kr">아이셰어즈 0-3개월 미국채 ETF</span></div></div>
+        <div class="rank-row"><div class="rank-num">10</div><div class="rank-name"><span class="tag stock">NBIS</span><span class="kr">네비우스 그룹</span></div></div>
+      </div>
+      <div class="rank-col">
+        <div class="rank-col-head"><span class="chip down">▼ 매도</span>TOP 10</div>
+        <div class="rank-row"><div class="rank-num">1</div><div class="rank-name"><span class="tag sell">TSLA</span><span class="kr">테슬라</span></div></div>
+        <div class="rank-row"><div class="rank-num">2</div><div class="rank-name"><span class="tag sell">PLTR</span><span class="kr">팔란티어</span></div></div>
+        <div class="rank-row"><div class="rank-num">3</div><div class="rank-name"><span class="tag sell">AVGO</span><span class="kr">브로드컴</span></div></div>
+        <div class="rank-row"><div class="rank-num">4</div><div class="rank-name"><span class="tag sell">IONQ</span><span class="kr">아이온큐</span></div></div>
+        <div class="rank-row"><div class="rank-num">5</div><div class="rank-name"><span class="tag sell">GOOGL</span><span class="kr">알파벳 A</span></div></div>
+        <div class="rank-row"><div class="rank-num">6</div><div class="rank-name"><span class="tag sell">TQQQ</span><span class="kr">프로셰어즈 울트라프로 QQQ ETF</span></div></div>
+        <div class="rank-row"><div class="rank-num">7</div><div class="rank-name"><span class="tag sell">NVDA</span><span class="kr">엔비디아</span></div></div>
+        <div class="rank-row"><div class="rank-num">8</div><div class="rank-name"><span class="tag sell">MU</span><span class="kr">마이크론 테크놀로지</span></div></div>
+        <div class="rank-row"><div class="rank-num">9</div><div class="rank-name"><span class="kr">SK하이닉스 ADR</span></div></div>
+        <div class="rank-row"><div class="rank-num">10</div><div class="rank-name"><span class="tag sell">SNDK</span><span class="kr">샌디스크</span></div></div>
+      </div>
+    </div>
+    <div class="board-note">한국예탁결제원 세이브로(증권정보포털) 집계를 인용한 머니투데이 '서학픽'(2026.12.28 보도, 매매일 기준 12/17~12/23·결제일 기준 12/21~12/25)입니다. 오늘 검색에서도 이보다 새로운 회차는 나오지 않아 직전 브리핑의 순위를 그대로 유지합니다. 이 기간 서학개미는 미국 주식을 4억 1,291만 달러 순매도해 13주 만에 순매도로 돌아섰습니다. 기사 본문에 순위가 적힌 것은 매수 1~3위(앤트로픽·세레브라스·트위스트 바이오사이언스)와 매도 1위(테슬라)뿐입니다. 나머지는 본문에 나온 금액 순으로 정렬해, 기사 그래픽의 전체 순위와 다를 수 있습니다. 보유 종목 중 QQQ(매수 6위)가 순매수 상위에 올랐습니다. 테슬라(매도 1위)·팔란티어(매도 2위)·구글(매도 5위)·엔비디아(매도 7위)는 순매도 상위에 올랐습니다. 마이크로소프트·메타·아마존·QLD·SOXL은 상위 10위권 밖입니다(국내 상장 종목인 KODEX 200·삼성전자·SK하이닉스는 집계 대상이 아님).</div>
+  </div>
+
+  <div class="section-head">
+    <h2>오늘의 종가</h2>
+    <div class="sub">보유 13종목 · 12/30(수) 마감 기준</div>
+  </div>
+
+  <div class="board">
+    <div class="row head">
+      <div>종목</div>
+      <div style="text-align:right;">종가</div>
+      <div style="text-align:right;">등락</div>
+      <div>볼린저밴드 위치(20일)</div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">구글 (Alphabet)</span><span class="code">GOOGL · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$282.05</div>
+      <div class="change-cell"><span class="chip down">-1.23%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:49.8%;"></span></div><span class="bb-label">0.0σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">마이크로소프트</span><span class="code">MSFT · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$462.17</div>
+      <div class="change-cell"><span class="chip up">+0.07%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:64.2%;"></span></div><span class="bb-label">+0.6σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">테슬라</span><span class="code">TSLA · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$387.54</div>
+      <div class="change-cell"><span class="chip up">+0.86%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:56.8%;"></span></div><span class="bb-label">+0.3σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">메타</span><span class="code">META · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$705.19</div>
+      <div class="change-cell"><span class="chip down">-2.34%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:64.1%;"></span></div><span class="bb-label">+0.6σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">엔비디아</span><span class="code">NVDA · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$136.67</div>
+      <div class="change-cell"><span class="chip down">-2.46%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:53.3%;"></span></div><span class="bb-label">+0.1σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">아마존</span><span class="code">AMZN · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$271.84</div>
+      <div class="change-cell"><span class="chip down">-0.78%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:78.1%;"></span></div><span class="bb-label">+1.1σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">팔란티어</span><span class="code">PLTR · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$212.92</div>
+      <div class="change-cell"><span class="chip up">+2.11%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:89%;"></span></div><span class="bb-label">+1.6σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">QQQ (Invesco QQQ Trust)</span><span class="code">QQQ · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$669.63</div>
+      <div class="change-cell"><span class="chip down">-0.75%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:64.7%;"></span></div><span class="bb-label">+0.6σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">QLD (ProShares Ultra QQQ)</span><span class="code">QLD · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$75.22</div>
+      <div class="change-cell"><span class="chip down">-1.54%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:63%;"></span></div><span class="bb-label">+0.5σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag us">US</span><div class="names"><span class="kr">SOXL (반도체 불 3배)</span><span class="code">SOXL · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">$35.42</div>
+      <div class="change-cell"><span class="chip down">-4.78%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:38.5%;"></span></div><span class="bb-label">-0.5σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag kr">KR</span><div class="names"><span class="kr">KODEX 200</span><span class="code">069500 · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">79,720원</div>
+      <div class="change-cell"><span class="chip down">-1.72%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:32.8%;"></span></div><span class="bb-label">-0.7σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag kr">KR</span><div class="names"><span class="kr">삼성전자</span><span class="code">005930 · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">176,100원</div>
+      <div class="change-cell"><span class="chip down">-2.76%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:28%;"></span></div><span class="bb-label">-0.9σ</span></div>
+    </div>
+    <div class="row">
+      <div class="name-cell"><span class="tag kr">KR</span><div class="names"><span class="kr">SK하이닉스</span><span class="code">000660 · 12/30(수) 기준</span></div></div>
+      <div class="price-cell">1,124,000원</div>
+      <div class="change-cell"><span class="chip down">-2.85%</span></div>
+      <div class="bb-cell"><div class="bb-track"><span class="bb-mid"></span><span class="bb-dot" style="left:10.2%;"></span></div><span class="bb-label">-1.6σ</span></div>
+    </div>
+
+    <div class="board-note"><b>산출 방식:</b> 미국 10종목은 Yahoo Finance 일별 종가, 국내 3종목은 한국거래소 정규장 일별 종가(Yahoo Finance .KS)로 20일 볼린저밴드를 구했습니다. 산출 기간은 두 그룹 모두 2026-12-02~12-30입니다. 계산은 모집단 표준편차(ddof=0) 기준이고, %B=(종가-하단)/(상단-하단)×100, σ=(종가-중심선)/표준편차입니다. 삼성전자(-2.76%)·SK하이닉스(-2.85%) 등락률은 국내 마감 기사(더나은미래 12/30)와 같고, 미국 종목 등락률도 서울신문·아시아경제 마감 기사와 같습니다(엔비디아 -2.46%, 메타 -2.34%, 알파벳 -1.23%, 아마존 -0.78%, MS +0.07%, 테슬라 +0.86%, 팔란티어 +2.11%). <b>밴드 위치:</b> ±2σ를 넘은 종목은 없습니다. SK하이닉스는 2.85% 내려 -1.6σ로 하단 밴드에 다시 가까워졌고, 삼성전자(-0.9σ)·KODEX 200(-0.7σ)도 중심선 아래입니다. 팔란티어는 장중 사상 최고가를 찍고 +1.6σ로 상단 쪽에 있습니다. SOXL은 4.78% 내려 -0.5σ로 중심선 아래로 더 내려갔고, 구글은 중심선(0.0σ)에 있습니다.</div>
+  </div>
+
+  <div class="section-head">
+    <h2>국내뉴스</h2>
+    <div class="sub">12/31 보도</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>[뉴욕증시] Fed 추가 긴축 우려에 사흘째 하락…다우 5만선 붕괴</h3>
+      <div class="source-line">아시아경제 · 2026.12.31 06:23</div>
+      <p>30일 뉴욕증시는 사흘 연속 내렸습니다. 다우는 0.98% 내린 49,962.51로 5만선을 내줬고, S&amp;P500은 0.84%, 나스닥은 0.83% 내렸습니다. 12월 FOMC 의사록에서 거의 모든 참석자가 추가 인상이 적절하다고 봤고, 일부는 0.5%p 인상도 거론했습니다. 연준은 AI 투자 확대가 물가를 끌어올리는 점에도 주목했습니다. 엔비디아(-2.46%)·메타(-2.34%)·알파벳(-1.23%)이 내렸고, 제미나이 코드 탈취 여파로 사이버보안 ETF는 4.65% 올라 52주 최고치를 기록했습니다.</p>
+      <div class="tickers">
+        <span class="mini">NVDA -2.46%</span><span class="mini">META -2.34%</span><span class="mini">GOOGL -1.23%</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>[서울데이터랩] 미국 증시, 연말 차익실현에 일제 하락…반도체 약세에 나스닥 0.83%↓</h3>
+      <div class="source-line">서울신문 · 2026.12.31 06:16</div>
+      <p>연말 차익실현 매물에 3대 지수가 모두 내렸습니다. 필라델피아 반도체지수는 1.49% 내린 9,491.35였고, 마이크론(-1.98%)·브로드컴(-1.08%)·SK하이닉스 ADR(-1.06%)이 약세였습니다. VIX는 8.42% 올라 16.86으로 경계 심리가 커졌습니다. 반면 마이크로소프트(+0.07%)는 보합권을 지켰고, 테슬라(+0.86%)와 팔란티어(+2.11%)는 올랐습니다.</p>
+      <div class="tickers">
+        <span class="mini">SOXL -4.78%</span><span class="mini">PLTR +2.11%</span><span class="mini">TSLA +0.86%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>해외뉴스 <span class="translated-badge">전체 번역</span></h2>
+    <div class="sub">종목별 1건 · 12/28~12/30 보도</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card compact">
+      <div class="card-top"><span class="tag stock">GOOGL</span><span class="source-line" style="margin:0;">24/7 Wall St. · 2026.12.28</span></div>
+      <h3>오픈AI·앤트로픽 이어 구글도 제미나이의 '암호 해독' 활용 차단</h3>
+      <p>구글 딥마인드는 제미나이 '카본'과 '네온' 모델이 널리 쓰이는 암호를 푸는 데 쓰이지 않도록 안전장치를 넣기 시작했습니다. 12월에 오픈AI와 앤트로픽이 먼저 같은 조치를 했습니다. 구글은 이 필터가 "아주 구체적인 일부 요청"에만 적용되지만, 정상적인 작업도 가끔 거절될 수 있다고 인정했습니다. 30일 주가는 해킹 공시 여파가 이어지며 1.23% 내린 282.05달러로 마감했습니다.</p>
+    </div>
+    <div class="card compact">
+      <div class="card-top"><span class="tag stock">MSFT</span><span class="source-line" style="margin:0;">FX Leaders · 2026.12.30</span></div>
+      <h3>클라우드 비용·코파일럿 회의론 속 465달러 시험대에 선 마이크로소프트</h3>
+      <p>마이크로소프트 주가는 11월 고점 559.15달러에서 12월 말 약 467달러로 17%가량 내렸습니다. 설비투자 부담, 데이터센터 전력 부족, 기존 소프트웨어 성장 둔화가 이유로 꼽힙니다. 나델라 CEO는 AI가 키운 사이버 위협이 세계 예산에 '영구적인 세금'이 될 수 있다고 말했습니다. 그래도 월가 컨센서스는 '강력 매수'이고 평균 목표가는 635~638달러 안팎입니다. 30일 종가는 0.07% 오른 462.17달러입니다.</p>
+    </div>
+    <div class="card compact">
+      <div class="card-top"><span class="tag stock">TSLA</span><span class="source-line" style="margin:0;">Invezz · 2026.12.30</span></div>
+      <h3>테슬라 주가가 수요일에 오른 이유는?</h3>
+      <p>테슬라가 2023년 이후 처음으로 연간 인도량이 늘어날 것이라는 기대에 주가가 올랐습니다. 로이터가 인용한 비저블알파 컨센서스는 4분기 인도량 약 47만 9천 대(전년 대비 +14.6%), 연간 약 180만 대(+9.8%)입니다. 베어드는 '중립' 의견과 목표가 375달러를 유지하며 투자자 관심이 2027년 쪽으로 긍정적으로 기울고 있다고 했습니다. 30일 종가는 0.86% 오른 387.54달러입니다.</p>
+    </div>
+    <div class="card compact">
+      <div class="card-top"><span class="tag stock">META</span><span class="source-line" style="margin:0;">Benzinga · 2026.12.30</span></div>
+      <h3>메타 주가 사흘째 하락…무슨 일이?</h3>
+      <p>메타의 최고AI책임자 알렉산더 왕이 비공개 창업자 모임에서 한 발언이 유출돼 사과한 일, 그리고 오픈AI가 4분기 목표에 못 미쳤다는 FT 보도로 기술주가 약해진 것이 겹쳤습니다. 키뱅크는 목표가를 905달러에서 880달러로, 웰스파고는 995달러에서 900달러로 내렸지만 둘 다 '비중확대' 의견은 유지했습니다. 30일 종가는 2.34% 내린 705.19달러입니다.</p>
+    </div>
+    <div class="card compact">
+      <div class="card-top"><span class="tag stock">NVDA</span><span class="source-line" style="margin:0;">Kalkine · 2026.12.28</span></div>
+      <h3>서명 없이 발효되는 반도체 수출통제법, 엔비디아 주가 끌어내려</h3>
+      <p>트럼프 대통령이 서명하지 않겠다고 했지만, 대중국 AI 칩 수출을 더 조이는 '2026 수출통제현대화법'은 서명 없이도 법이 됩니다. 이 법은 동맹국에도 장비 수출 제한을 압박하고, 밀수를 막기 위한 선적 추적과 위반 처벌 강화도 담았습니다. 엔비디아는 고점 대비 40% 넘게 내려 선행 PER이 8.6배 수준입니다. 30일에는 법 발효(1/1)를 이틀 앞두고 2.46% 내린 136.67달러로 마감했습니다.</p>
+    </div>
+    <div class="card compact">
+      <div class="card-top"><span class="tag stock">AMZN</span><span class="source-line" style="margin:0;">24/7 Wall St. · 2026.12.30</span></div>
+      <h3>월가가 아마존에서 40% 상승 여력을 보는 이유</h3>
+      <p>AWS 매출이 39% 늘어 약 460억 달러가 됐고, 영업이익률은 약 13.9%로 최고치였습니다. 경영진은 2027~2028년 AWS 성장률이 40%를 넘을 것으로 봅니다. 24/7 Wall St.의 목표가는 328.88달러, 강세 시나리오는 382.36달러이고 컨센서스 목표가는 약 327달러입니다. 위험 요인으로는 2026년 약 2,200억 달러의 설비투자, 0에 가까운 잉여현금흐름 수익률, 앤트로픽·오픈AI 의존도를 들었습니다. 30일 종가는 0.78% 내린 271.84달러입니다.</p>
+    </div>
+    <div class="card compact">
+      <div class="card-top"><span class="tag stock">PLTR</span><span class="source-line" style="margin:0;">Benzinga · 2026.12.30</span></div>
+      <h3>팔란티어, 수요일 장중 사상 최고가 경신</h3>
+      <p>구글 제미나이 코드 탈취, 빌 애크먼의 글로벌 사이버 위험 경고가 이어지며 보안 관련주가 오르자 팔란티어도 장중 사상 최고가를 새로 썼습니다. 12월에는 미 연방항공청(FAA)이 팔란티어와 단독 계약을 추진한다고 밝혔고, JP모건은 2027년 기술주 10선에 팔란티어를 넣었습니다. 애널리스트 20곳의 컨센서스는 '매수', 평균 목표가는 228달러입니다. 30일 종가는 2.11% 오른 212.92달러입니다.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>가격·뉴스는 각 출처의 공개 페이지를 조회해 정리한 것으로, 실시간 시세와 오차가 있을 수 있습니다. 투자 판단의 참고 자료이며 투자 권유가 아닙니다.</span>
+    <span>작성: Claude · 다음 갱신 시 이 브리핑을 다시 요청해 주세요.</span>
+  </footer>
+
+</div>
+
+
+</body></html>
