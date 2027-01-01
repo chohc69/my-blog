@@ -1,11 +1,11 @@
 {
-  "score": 44.4,
+  "score": 40.8,
   "rating": "fear",
-  "timestamp": "2026-12-30T23:59:53+00:00",
-  "previous_close": 49.2,
-  "previous_1_week": 51.7,
+  "timestamp": "2026-12-31T23:59:57+00:00",
+  "previous_close": 44.4,
+  "previous_1_week": 52.4,
   "previous_1_month": 30.0,
-  "previous_1_year": 46.1,
+  "previous_1_year": 43.3,
   "source": "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
-  "fetched_at_utc": "2026-12-31T01:54:10Z"
+  "fetched_at_utc": "2027-01-01T02:05:06Z"
 }
